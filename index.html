@@ -257,16 +257,14 @@
     .gallery-note { max-width: 650px; margin: -22px auto 35px; text-align: center; color: var(--muted); font-size: .88rem; }
     .photo-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
     .photo-slot {
-      min-height: 190px; position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center;
-      padding: 18px 12px; text-align: center; color: #977f7f;
-      background: #fffdf8; border: 1px dashed rgba(140,94,92,.38); border-radius: 8px;
-      box-shadow: 0 8px 20px rgba(73,42,45,.05);
-      overflow: hidden;
+      min-height: 190px; position: relative; display: block; margin: 0; padding: 8px;
+      text-align: center; color: #977f7f; background: #fffdf8;
+      border: 1px solid rgba(140,94,92,.25); border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(73,42,45,.08); overflow: hidden;
     }
-    .photo-slot::before { content: ''; position: absolute; inset: 7px; border: 1px solid rgba(199,162,100,.24); border-radius: 4px; pointer-events: none; }
-    .photo-slot .camera { font-size: 1.7rem; margin-bottom: 5px; opacity: .7; }
-    .photo-slot strong { color: var(--wine-soft); font: 600 .94rem var(--serif); }
-    .photo-slot small { font-size: .68rem; margin-top: 4px; color: #a18d8e; }
+    .photo-slot::before { content: ''; position: absolute; inset: 7px; border: 1px solid rgba(199,162,100,.3); border-radius: 4px; pointer-events: none; z-index: 1; }
+    .photo-slot img { display: block; width: 100%; height: 190px; object-fit: cover; border-radius: 4px; }
+    .photo-slot figcaption { padding: 9px 4px 5px; color: var(--wine-soft); font: 600 .94rem var(--serif); }
     .gallery-footer { margin-top: 22px; color: #947f80; text-align: center; font-size: .8rem; }
 
     /* Música */
@@ -601,23 +599,22 @@
           <h2>Un álbum de nosotros</h2>
           <p>Quince espacios para esas fotografías que merecen quedarse aquí.</p>
         </div>
-        <p class="gallery-note reveal">Por ahora dejé preparado el álbum. En la siguiente parte colocaremos las 15 fotografías originales que compartiste, en el orden que acordamos. ♡</p>
-        <div class="photo-grid reveal" id="photoGrid" aria-label="Espacios reservados para quince fotografías">
-          <div class="photo-slot"><span class="camera">📷</span><strong>Recuerdo 01</strong><small>Pronto irá una foto aquí</small></div>
-          <div class="photo-slot"><span class="camera">📷</span><strong>Recuerdo 02</strong><small>Pronto irá una foto aquí</small></div>
-          <div class="photo-slot"><span class="camera">📷</span><strong>Recuerdo 03</strong><small>Pronto irá una foto aquí</small></div>
-          <div class="photo-slot"><span class="camera">📷</span><strong>Recuerdo 04</strong><small>Pronto irá una foto aquí</small></div>
-          <div class="photo-slot"><span class="camera">📷</span><strong>Recuerdo 05</strong><small>Pronto irá una foto aquí</small></div>
-          <div class="photo-slot"><span class="camera">📷</span><strong>Recuerdo 06</strong><small>Pronto irá una foto aquí</small></div>
-          <div class="photo-slot"><span class="camera">📷</span><strong>Recuerdo 07</strong><small>Pronto irá una foto aquí</small></div>
-          <div class="photo-slot"><span class="camera">📷</span><strong>Recuerdo 08</strong><small>Pronto irá una foto aquí</small></div>
-          <div class="photo-slot"><span class="camera">📷</span><strong>Recuerdo 09</strong><small>Pronto irá una foto aquí</small></div>
-          <div class="photo-slot"><span class="camera">📷</span><strong>Recuerdo 10</strong><small>Pronto irá una foto aquí</small></div>
-          <div class="photo-slot"><span class="camera">📷</span><strong>Recuerdo 11</strong><small>Pronto irá una foto aquí</small></div>
-          <div class="photo-slot"><span class="camera">📷</span><strong>Recuerdo 12</strong><small>Pronto irá una foto aquí</small></div>
-          <div class="photo-slot"><span class="camera">📷</span><strong>Recuerdo 13</strong><small>Pronto irá una foto aquí</small></div>
-          <div class="photo-slot"><span class="camera">📷</span><strong>Recuerdo 14</strong><small>Pronto irá una foto aquí</small></div>
-          <div class="photo-slot"><span class="camera">📷</span><strong>Recuerdo 15</strong><small>Pronto irá una foto aquí</small></div>
+        <div class="photo-grid reveal" id="photoGrid" aria-label="Quince fotografías de nuestros recuerdos">
+          <figure class="photo-slot"><img src="fotos/recuerdo-01.jpg" alt="Fotografía 1 de nuestros recuerdos" loading="lazy"><figcaption>Recuerdo 01</figcaption></figure>
+          <figure class="photo-slot"><img src="fotos/recuerdo-02.jpg" alt="Fotografía 2 de nuestros recuerdos" loading="lazy"><figcaption>Recuerdo 02</figcaption></figure>
+          <figure class="photo-slot"><img src="fotos/recuerdo-03.jpg" alt="Fotografía 3 de nuestros recuerdos" loading="lazy"><figcaption>Recuerdo 03</figcaption></figure>
+          <figure class="photo-slot"><img src="fotos/recuerdo-04.jpg" alt="Fotografía 4 de nuestros recuerdos" loading="lazy"><figcaption>Recuerdo 04</figcaption></figure>
+          <figure class="photo-slot"><img src="fotos/recuerdo-05.jpg" alt="Fotografía 5 de nuestros recuerdos" loading="lazy"><figcaption>Recuerdo 05</figcaption></figure>
+          <figure class="photo-slot"><img src="fotos/recuerdo-06.jpg" alt="Fotografía 6 de nuestros recuerdos" loading="lazy"><figcaption>Recuerdo 06</figcaption></figure>
+          <figure class="photo-slot"><img src="fotos/recuerdo-07.jpg" alt="Fotografía 7 de nuestros recuerdos" loading="lazy"><figcaption>Recuerdo 07</figcaption></figure>
+          <figure class="photo-slot"><img src="fotos/recuerdo-08.jpg" alt="Fotografía 8 de nuestros recuerdos" loading="lazy"><figcaption>Recuerdo 08</figcaption></figure>
+          <figure class="photo-slot"><img src="fotos/recuerdo-09.jpg" alt="Fotografía 9 de nuestros recuerdos" loading="lazy"><figcaption>Recuerdo 09</figcaption></figure>
+          <figure class="photo-slot"><img src="fotos/recuerdo-10.jpg" alt="Fotografía 10 de nuestros recuerdos" loading="lazy"><figcaption>Recuerdo 10</figcaption></figure>
+          <figure class="photo-slot"><img src="fotos/recuerdo-11.jpg" alt="Fotografía 11 de nuestros recuerdos" loading="lazy"><figcaption>Recuerdo 11</figcaption></figure>
+          <figure class="photo-slot"><img src="fotos/recuerdo-12.jpg" alt="Fotografía 12 de nuestros recuerdos" loading="lazy"><figcaption>Recuerdo 12</figcaption></figure>
+          <figure class="photo-slot"><img src="fotos/recuerdo-13.jpg" alt="Fotografía 13 de nuestros recuerdos" loading="lazy"><figcaption>Recuerdo 13</figcaption></figure>
+          <figure class="photo-slot"><img src="fotos/recuerdo-14.jpg" alt="Fotografía 14 de nuestros recuerdos" loading="lazy"><figcaption>Recuerdo 14</figcaption></figure>
+          <figure class="photo-slot"><img src="fotos/recuerdo-15.jpg" alt="Fotografía 15 de nuestros recuerdos" loading="lazy"><figcaption>Recuerdo 15</figcaption></figure>
         </div>
         <p class="gallery-footer">No son solo fotografías: son momentos que queremos poder volver a mirar. ✧</p>
       </div>
