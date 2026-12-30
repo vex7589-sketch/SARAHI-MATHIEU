@@ -233,7 +233,8 @@
     .memory:nth-child(even) { margin-left: 50%; padding: 0 0 42px 42px; }
     .memory::before { content: '♥'; position: absolute; z-index: 2; top: 18px; right: -10px; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; color: var(--wine); background: var(--gold-light); font-size: .62rem; box-shadow: 0 0 0 6px var(--cream); }
     .memory:nth-child(even)::before { right: auto; left: -10px; }
-    .memory-photo { margin: 18px 0 0; overflow: hidden; border-radius: 10px; border: 1px solid rgba(128,84,91,.16); background: #f2e9df; }
+    .memory-photo { display: block; width: 100%; margin: 18px 0 0; overflow: hidden; border-radius: 10px; border: 1px solid rgba(128,84,91,.16); background: #f2e9df; }
+    .memory-photo img { visibility: visible; opacity: 1; }
     .memory-photo img { display: block; width: 100%; max-height: 360px; aspect-ratio: 4 / 3; object-fit: cover; }
     .memory-card { position: relative; padding: 25px 25px 23px; background: var(--paper); border: 1px solid rgba(128,84,91,.13); border-radius: 13px 13px 13px 4px; box-shadow: 0 13px 34px rgba(73,42,45,.07); transition: transform .25s, box-shadow .25s; }
     .memory:nth-child(even) .memory-card { border-radius: 13px 13px 4px 13px; }
@@ -468,7 +469,7 @@
           <p>No son solamente fechas. Son pedacitos de momentos que, por alguna razón, se quedaron para siempre conmigo.</p>
         </div>
         <div class="timeline">
-          <article class="memory reveal">
+          <article class="memory">
             <div class="memory-card">
               <span class="memory-stamp">✦</span>
               <div class="memory-art" aria-hidden="true">🌙　🍟　♡</div>
@@ -480,12 +481,12 @@
               <p>Quién diría que, en medio de una situación tan inesperada y de una manera que jamás habría imaginado, nacería algo que no pensé que llegaría a crecer tanto.</p>
               <p class="memory-quote">Aunque no fue el comienzo más convencional, fue nuestro comienzo. ❤️</p>
               <figure class="memory-photo">
-                <img src="https://raw.githubusercontent.com/vex7589-sketch/SARAHI-MATHIEU/main/fotos/recuerdo-07.jpg" alt="Fotografía del recuerdo 1" loading="lazy" decoding="async">
+                <img src="https://raw.githubusercontent.com/vex7589-sketch/SARAHI-MATHIEU/main/fotos/recuerdo-07.jpg" alt="Fotografía del recuerdo 1" loading="eager" decoding="async">
               </figure>
             </div>
           </article>
 
-          <article class="memory reveal">
+          <article class="memory">
             <div class="memory-card">
               <span class="memory-stamp">♡</span>
               <div class="memory-art" aria-hidden="true">🎶　🍰　🥤</div>
@@ -497,12 +498,12 @@
               <p>Y cómo olvidar descubrir que te gusta el Fuze Tea con Guitig. JAJAJA. Sin duda, hay detalles que se quedan grabados por alguna razón.</p>
               <p class="memory-quote">Si el 17 de julio fue una casualidad inesperada, el 10 de agosto fue una noche en la que tuve aún más ganas de seguir descubriéndote. ❤️</p>
               <figure class="memory-photo">
-                <img src="https://raw.githubusercontent.com/vex7589-sketch/SARAHI-MATHIEU/main/fotos/recuerdo-10.jpg" alt="Fotografía del recuerdo 2" loading="lazy" decoding="async">
+                <img src="https://raw.githubusercontent.com/vex7589-sketch/SARAHI-MATHIEU/main/fotos/recuerdo-10.jpg" alt="Fotografía del recuerdo 2" loading="eager" decoding="async">
               </figure>
             </div>
           </article>
 
-          <article class="memory reveal">
+          <article class="memory">
             <div class="memory-card">
               <span class="memory-stamp">📸</span>
               <div class="memory-art" aria-hidden="true">🎓　💧　📷</div>
@@ -513,12 +514,12 @@
               <p>Fue uno de esos momentos sencillos que terminan convirtiéndose en algo enorme. Y cómo olvidar que ese día también tuvimos nuestra primera foto juntos, una pequeña captura de un momento que hoy significa muchísimo para mí.</p>
               <p class="memory-quote">Nuestra primera foto, uno de tantos recuerdos que espero seguir coleccionando contigo. ❤️</p>
               <figure class="memory-photo">
-                <img src="https://raw.githubusercontent.com/vex7589-sketch/SARAHI-MATHIEU/main/fotos/recuerdo-09.jpg" alt="Fotografía del recuerdo 3" loading="lazy" decoding="async">
+                <img src="https://raw.githubusercontent.com/vex7589-sketch/SARAHI-MATHIEU/main/fotos/recuerdo-09.jpg" alt="Fotografía del recuerdo 3" loading="eager" decoding="async">
               </figure>
             </div>
           </article>
 
-          <article class="memory reveal">
+          <article class="memory">
             <div class="memory-card">
               <span class="memory-stamp">⚽</span>
               <div class="memory-art" aria-hidden="true">⚽　🏆　✦</div>
@@ -529,12 +530,12 @@
               <p>Gracias por abrirme las puertas y permitirme ser parte de algo tan bonito. No sabes lo feliz que me hace poder compartir también esta parte de tu vida.</p>
               <p class="memory-quote">Definitivamente, el mejor fichaje no fue el que hizo PARKER, sino el que me permitió acercarme un poquito más a ti y a las personas que quieres. ❤️</p>
               <figure class="memory-photo">
-                <img src="https://raw.githubusercontent.com/vex7589-sketch/SARAHI-MATHIEU/main/fotos/recuerdo-11.jpg" alt="Fotografía del recuerdo 4" loading="lazy" decoding="async">
+                <img src="https://raw.githubusercontent.com/vex7589-sketch/SARAHI-MATHIEU/main/fotos/recuerdo-11.jpg" alt="Fotografía del recuerdo 4" loading="eager" decoding="async">
               </figure>
             </div>
           </article>
 
-          <article class="memory reveal">
+          <article class="memory">
             <div class="memory-card">
               <span class="memory-stamp">✧</span>
               <div class="memory-art" aria-hidden="true">🎆　✨　♡</div>
@@ -545,12 +546,12 @@
               <p>Mi pequeña princesa bonita, recuerdo que, entre cada destello de los fuegos artificiales y los castillos, mis ojos siempre terminaban buscándote a ti. Me fijaba en el reflejo de aquellas luces en tus ojitos, porque no había espectáculo más bonito que verlos brillar mientras estabas tan feliz.</p>
               <p class="memory-quote">Entre tantos fuegos artificiales, yo solo quería seguir mirando cómo brillaban tus ojitos. ❤️</p>
               <figure class="memory-photo">
-                <img src="https://raw.githubusercontent.com/vex7589-sketch/SARAHI-MATHIEU/main/fotos/recuerdo-06.jpg" alt="Fotografía del recuerdo 5" loading="lazy" decoding="async">
+                <img src="https://raw.githubusercontent.com/vex7589-sketch/SARAHI-MATHIEU/main/fotos/recuerdo-06.jpg" alt="Fotografía del recuerdo 5" loading="eager" decoding="async">
               </figure>
             </div>
           </article>
 
-          <article class="memory reveal">
+          <article class="memory">
             <div class="memory-card">
               <span class="memory-stamp">🚲</span>
               <div class="memory-art" aria-hidden="true">🚲　🌿　🥤</div>
@@ -562,12 +563,12 @@
               <p>Y tus ojos… nuevamente tus ojitos. ¿Qué puedo decir? Me encantan demasiado. Creo que nunca voy a cansarme de mirarlos y encontrar en ellos una razón más para sonreír.</p>
               <p class="memory-quote">Si pudiera elegir una ruta para recorrer una y otra vez, elegiría cualquiera, siempre que sea contigo. ❤️</p>
               <figure class="memory-photo">
-                <img src="https://raw.githubusercontent.com/vex7589-sketch/SARAHI-MATHIEU/main/fotos/recuerdo-01.jpg" alt="Fotografía del recuerdo 6" loading="lazy" decoding="async">
+                <img src="https://raw.githubusercontent.com/vex7589-sketch/SARAHI-MATHIEU/main/fotos/recuerdo-01.jpg" alt="Fotografía del recuerdo 6" loading="eager" decoding="async">
               </figure>
             </div>
           </article>
 
-          <article class="memory reveal">
+          <article class="memory">
             <div class="memory-card">
               <span class="memory-stamp">✝</span>
               <div class="memory-art" aria-hidden="true">🕊️　♡　✦</div>
@@ -579,12 +580,12 @@
               <p>Gracias por hacerme parte de estos momentos, por compartir conmigo y por permitirme vivir experiencias tan bonitas a tu lado.</p>
               <p class="memory-quote">Te amo. Y si algo tengo claro, es que cada momento que comparto contigo se convierte en un recuerdo que quisiera conservar para siempre. ❤️</p>
               <figure class="memory-photo">
-                <img src="https://raw.githubusercontent.com/vex7589-sketch/SARAHI-MATHIEU/main/fotos/recuerdo-12.jpg" alt="Fotografía del recuerdo 7" loading="lazy" decoding="async">
+                <img src="https://raw.githubusercontent.com/vex7589-sketch/SARAHI-MATHIEU/main/fotos/recuerdo-12.jpg" alt="Fotografía del recuerdo 7" loading="eager" decoding="async">
               </figure>
             </div>
           </article>
 
-          <article class="memory reveal">
+          <article class="memory">
             <div class="memory-card">
               <span class="memory-stamp">🥤</span>
               <div class="memory-art" aria-hidden="true">🥤　❤️　🥤</div>
@@ -596,12 +597,12 @@
               <p>Porque si algo he aprendido contigo es que no hacen falta grandes planes para ser feliz; a veces basta con tu compañía, una buena conversación y, por supuesto, una Coca-Cola.</p>
               <p class="memory-quote">Mi combinación favorita: tú, yo y una Coca-Cola. Aunque tú siempre serás mi favorita. ❤️</p>
               <figure class="memory-photo">
-                <img src="https://raw.githubusercontent.com/vex7589-sketch/SARAHI-MATHIEU/main/fotos/recuerdo-14.jpg" alt="Fotografía del recuerdo 8" loading="lazy" decoding="async">
+                <img src="https://raw.githubusercontent.com/vex7589-sketch/SARAHI-MATHIEU/main/fotos/recuerdo-14.jpg" alt="Fotografía del recuerdo 8" loading="eager" decoding="async">
               </figure>
             </div>
           </article>
 
-          <article class="memory reveal">
+          <article class="memory">
             <div class="memory-card">
               <span class="memory-stamp">🏡</span>
               <div class="memory-art" aria-hidden="true">🏡　♡　☀️</div>
@@ -613,7 +614,7 @@
               <p>Son esos instantes sencillos los que me recuerdan lo afortunado que me siento de tenerte en mi vida y lo bonito que es poder seguir creando recuerdos contigo.</p>
               <p class="memory-quote">Porque, al final, una de las cosas que más quiero en esta vida es poder disfrutar de muchos más momentos juntitos, rodeados de las personas que amamos. ❤️</p>
               <figure class="memory-photo">
-                <img src="https://raw.githubusercontent.com/vex7589-sketch/SARAHI-MATHIEU/main/fotos/recuerdo-03.jpg" alt="Fotografía del recuerdo 9" loading="lazy" decoding="async">
+                <img src="https://raw.githubusercontent.com/vex7589-sketch/SARAHI-MATHIEU/main/fotos/recuerdo-03.jpg" alt="Fotografía del recuerdo 9" loading="eager" decoding="async">
               </figure>
             </div>
           </article>
