@@ -1,1089 +1,794 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#29141d">
-<title>Qué bonito coincidir contigo ♡</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --wine: #321720;
-  --wine-light: #512633;
-  --wine-dark: #1d1016;
-  --gold: #d9b77c;
-  --cream: #f7eee5;
-  --muted: #cbb5ad;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background: var(--wine);
-  color: var(--cream);
-  font-family: 'Poppins', sans-serif;
-  overflow-x: hidden;
-}
-
-button {
-  font-family: inherit;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-/* NIEVE */
-
-#snow {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 20;
-}
-
-.snowflake {
-  position: absolute;
-  top: -20px;
-  color: #fff;
-  opacity: .7;
-  animation: snowfall linear infinite;
-}
-
-@keyframes snowfall {
-  to {
-    transform: translateY(110vh) rotate(360deg);
-  }
-}
-
-/* PORTADA */
-
-.hero {
-  min-height: 100vh;
-  min-height: 100svh;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 30px 20px;
-  background:
-    radial-gradient(ellipse at 50% 45%, #713b4a 0%, #482331 40%, #211119 100%);
-}
-
-.hero-content {
-  max-width: 850px;
-  position: relative;
-  z-index: 2;
-  animation: appear 1.5s ease;
-}
-
-.eyebrow {
-  color: var(--gold);
-  font-size: 10px;
-  letter-spacing: 5px;
-  margin-bottom: 25px;
-}
-
-.hero h1 {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 400;
-  font-size: clamp(48px, 9vw, 88px);
-  line-height: 1.05;
-  margin-bottom: 25px;
-}
-
-.hero h1 em {
-  color: var(--gold);
-}
-
-.hero-description {
-  max-width: 460px;
-  margin: auto;
-  color: #e5d1c8;
-  font-size: 13px;
-  line-height: 2.1;
-}
-
-.start-btn {
-  margin-top: 35px;
-  border: 1px solid var(--gold);
-  color: var(--cream);
-  background: transparent;
-  padding: 15px 30px;
-  border-radius: 40px;
-  cursor: pointer;
-  letter-spacing: 1px;
-  transition: .3s;
-}
-
-.start-btn:hover {
-  background: var(--gold);
-  color: var(--wine);
-  transform: translateY(-3px);
-}
-
-.hero-decoration {
-  position: absolute;
-  color: var(--gold);
-  font-size: 30px;
-  animation: twinkle 2.5s infinite alternate;
-}
-
-.star-one {
-  top: 20%;
-  left: 15%;
-}
-
-.star-two {
-  bottom: 20%;
-  right: 14%;
-}
-
-@keyframes twinkle {
-  from { opacity: .3; transform: scale(.8); }
-  to {
-    opacity: 1;
-    transform: scale(1.2);
-    text-shadow: 0 0 20px var(--gold);
-  }
-}
-
-.scroll-indicator {
-  position: absolute;
-  bottom: 25px;
-  color: #c9aa91;
-  font-size: 9px;
-  letter-spacing: 3px;
-}
-
-/* GENERAL */
-
-section {
-  padding: 100px 7%;
-}
-
-.section-heading {
-  text-align: center;
-  margin-bottom: 60px;
-}
-
-.section-heading span {
-  font-size: 10px;
-  letter-spacing: 4px;
-  color: var(--gold);
-}
-
-.section-heading h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(40px, 6vw, 60px);
-  font-weight: 400;
-  margin: 12px 0;
-}
-
-.section-heading p {
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 2;
-}
-
-/* HISTORIA */
-
-.story {
-  background: var(--cream);
-  color: #482631;
-}
-
-.story .section-heading p {
-  color: #8d7475;
-}
-
-.timeline {
-  max-width: 850px;
-  margin: auto;
-  position: relative;
-}
-
-.timeline::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 1px;
-  background: #c8a77b;
-}
-
-.timeline-item {
-  width: 50%;
-  padding: 25px 45px;
-  position: relative;
-  opacity: 0;
-  transform: translateY(30px);
-  transition: .8s;
-}
-
-.timeline-item.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.timeline-item:nth-child(even) {
-  margin-left: 50%;
-}
-
-.timeline-item::after {
-  content: "♡";
-  position: absolute;
-  top: 25px;
-  right: -13px;
-  color: #a77b65;
-  font-size: 23px;
-  background: var(--cream);
-}
-
-.timeline-item:nth-child(even)::after {
-  left: -13px;
-  right: auto;
-}
-
-.timeline-date {
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: #a27657;
-}
-
-.timeline-item h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 34px;
-  margin: 12px 0;
-}
-
-.timeline-item p {
-  font-size: 12px;
-  line-height: 2;
-  color: #806b6d;
-}
-
-/* GALERIA */
-
-.gallery-section {
-  background: #29151e;
-}
-
-.gallery-intro {
-  max-width: 550px;
-  text-align: center;
-  margin: -30px auto 40px;
-  font-size: 12px;
-  line-height: 2;
-  color: var(--muted);
-}
-
-.gallery-grid {
-  max-width: 1050px;
-  margin: auto;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.photo-card {
-  position: relative;
-  min-height: 300px;
-  background: #51303a;
-  border: 1px solid #80605e;
-  border-radius: 7px;
-  overflow: hidden;
-  cursor: pointer;
-  opacity: 0;
-  transform: translateY(25px);
-  transition: .7s;
-}
-
-.photo-card.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.photo-card:hover {
-  border-color: var(--gold);
-  box-shadow: 0 10px 35px #d9b77c30;
-}
-
-.photo-card img {
-  width: 100%;
-  height: 300px;
-  object-fit: cover;
-  display: block;
-  transition: transform .6s;
-}
-
-.photo-card:hover img {
-  transform: scale(1.06);
-}
-
-.photo-fallback {
-  height: 300px;
-  display: none;
-  place-items: center;
-  text-align: center;
-  padding: 20px;
-  color: var(--gold);
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 27px;
-}
-
-.photo-overlay {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 35px 15px 15px;
-  background: linear-gradient(transparent, #160d11d9);
-  font-size: 11px;
-  color: white;
-}
-
-/* LIGHTBOX */
-
-.lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: #12090eeF;
-  backdrop-filter: blur(9px);
-}
-
-.lightbox.active {
-  display: flex;
-}
-
-.lightbox-content {
-  width: 100%;
-  max-width: 650px;
-  text-align: center;
-  animation: appear .35s ease;
-}
-
-.lightbox-content img {
-  max-width: 100%;
-  max-height: 65vh;
-  object-fit: contain;
-  border: 1px solid var(--gold);
-  border-radius: 5px;
-}
-
-.lightbox-content h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 35px;
-  color: var(--gold);
-  margin-top: 18px;
-}
-
-.lightbox-content p {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 10px;
-  line-height: 1.8;
-}
-
-.close-lightbox {
-  position: absolute;
-  top: 20px;
-  right: 25px;
-  color: white;
-  background: transparent;
-  border: none;
-  font-size: 35px;
-  cursor: pointer;
-}
-
-/* MUSICA */
-
-.music-section {
-  background: #482431;
-  text-align: center;
-}
-
-.music-card {
-  max-width: 450px;
-  margin: auto;
-  padding: 40px 25px;
-  border: 1px solid #98765e;
-  border-radius: 15px;
-  background: #321720;
-}
-
-.vinyl {
-  width: 135px;
-  height: 135px;
-  margin: 0 auto 25px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: repeating-radial-gradient(
-    circle,
-    #171316 0 3px,
-    #4a3a3d 4px 5px
-  );
-  border: 3px solid #b99b76;
-}
-
-.vinyl-center {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: var(--gold);
-}
-
-.music-card h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 37px;
-  font-weight: 400;
-}
-
-.music-card p {
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 8px;
-}
-
-.music-card .music-message {
-  margin-top: 25px;
-  color: var(--gold);
-  line-height: 1.8;
-}
-
-.music-link {
-  display: inline-block;
-  margin-top: 22px;
-  padding: 12px 25px;
-  border: 1px solid var(--gold);
-  border-radius: 30px;
-  font-size: 11px;
-  transition: .3s;
-}
-
-.music-link:hover {
-  color: var(--wine);
-  background: var(--gold);
-}
-
-/* CARTA */
-
-.letter-section {
-  background: #f4eae0;
-  color: #482631;
-  text-align: center;
-}
-
-.letter-box {
-  max-width: 650px;
-  margin: auto;
-  padding: 35px;
-  border: 1px solid #c7aa8a;
-  background: #fffaf3;
-  box-shadow: 0 12px 40px #41212b12;
-}
-
-.letter-box h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 36px;
-  margin-bottom: 15px;
-}
-
-.letter-box p {
-  color: #806b6d;
-  font-size: 12px;
-  line-height: 2.2;
-}
-
-.reveal-btn {
-  margin-top: 25px;
-  padding: 13px 25px;
-  background: #512633;
-  color: white;
-  border: none;
-  border-radius: 30px;
-  cursor: pointer;
-  transition: .3s;
-}
-
-.reveal-btn:hover {
-  background: #7b4052;
-}
-
-.hidden-letter {
-  display: none;
-  margin-top: 25px;
-  padding-top: 25px;
-  border-top: 1px solid #d8c2ad;
-  animation: appear .8s ease;
-}
-
-.hidden-letter.show {
-  display: block;
-}
-
-/* FINAL */
-
-.final-section {
-  min-height: 75vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  text-align: center;
-  background:
-    radial-gradient(ellipse, #713b4a, #24121a);
-}
-
-.final-section h2 {
-  max-width: 750px;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(45px, 8vw, 75px);
-  font-weight: 400;
-}
-
-.final-section h2 em {
-  color: var(--gold);
-}
-
-.final-section p {
-  max-width: 500px;
-  margin-top: 25px;
-  font-size: 12px;
-  line-height: 2.2;
-  color: #e2cfc4;
-}
-
-.final-heart {
-  color: var(--gold);
-  font-size: 35px;
-  margin-top: 30px;
-  animation: twinkle 2s infinite alternate;
-}
-
-footer {
-  padding: 25px;
-  text-align: center;
-  color: #ad8e83;
-  background: #1d1016;
-  font-size: 9px;
-  letter-spacing: 2px;
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* CELULARES */
-
-@media(max-width: 700px) {
-  section {
-    padding: 75px 6%;
-  }
-
-  .timeline::before {
-    left: 12px;
-  }
-
-  .timeline-item,
-  .timeline-item:nth-child(even) {
-    width: 100%;
-    margin-left: 0;
-    padding: 25px 30px;
-  }
-
-  .timeline-item::after,
-  .timeline-item:nth-child(even)::after {
-    left: 0;
-    right: auto;
-  }
-
-  .gallery-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
-
-  .photo-card,
-  .photo-card img,
-  .photo-fallback {
-    min-height: 190px;
-    height: 190px;
-  }
-
-  .photo-overlay {
-    font-size: 9px;
-    padding: 25px 8px 10px;
-  }
-
-  .letter-box {
-    padding: 25px 18px;
-  }
-}
-
-@media(max-width: 380px) {
-  .gallery-grid {
-    grid-template-columns: 1fr;
-  }
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4b172b" />
+  <meta name="description" content="Un pequeño lugar para guardar nuestros momentos favoritos. Qué bonito coincidir contigo." />
+  <title>Qué bonito coincidir contigo ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --wine: #4b172b;
+      --wine-deep: #35101f;
+      --wine-soft: #74344c;
+      --rose: #b87883;
+      --gold: #c7a264;
+      --gold-light: #e8d3a5;
+      --cream: #fffaf2;
+      --paper: #fffdf8;
+      --ink: #49343a;
+      --muted: #8c777b;
+      --line: rgba(111, 62, 75, .16);
+      --shadow: 0 22px 60px rgba(61, 20, 37, .12);
+      --serif: 'Playfair Display', Georgia, serif;
+      --script: 'Great Vibes', cursive;
+      --sans: 'DM Sans', Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: var(--sans);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      opacity: .25;
+      background-image: radial-gradient(rgba(151, 111, 88, .22) .7px, transparent .7px);
+      background-size: 17px 17px;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    .serif { font-family: var(--serif); }
+    .script { font-family: var(--script); }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--gold-light);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before, .eyebrow::after { content: '✦'; color: var(--gold); font-size: .65rem; }
+    .section { padding: 100px 22px; position: relative; }
+    .section-inner { width: min(1080px, 100%); margin: 0 auto; }
+    .section-heading { text-align: center; margin: 0 auto 46px; max-width: 720px; }
+    .section-heading .eyebrow { color: var(--wine-soft); }
+    .section-heading h2 {
+      margin: 12px 0 12px;
+      color: var(--wine);
+      font: 500 clamp(2rem, 4.4vw, 3.25rem)/1.15 var(--serif);
+    }
+    .section-heading p { margin: 0; color: var(--muted); }
+    .tiny-heart { color: var(--rose); }
+
+    /* Portada */
+    .hero {
+      min-height: 760px;
+      min-height: min(920px, 100svh);
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 100px 22px 90px;
+      color: var(--cream);
+      text-align: center;
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse at 50% 35%, rgba(145, 76, 91, .4), transparent 45%),
+        radial-gradient(ellipse at 10% 90%, rgba(199, 162, 100, .13), transparent 32%),
+        linear-gradient(145deg, var(--wine-soft), var(--wine) 52%, var(--wine-deep));
+    }
+    .hero::before, .hero::after {
+      content: '';
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border: 1px solid rgba(232, 211, 165, .15);
+      border-radius: 50%;
+      z-index: -1;
+    }
+    .hero::before { top: -230px; left: -150px; box-shadow: 0 0 0 28px rgba(232,211,165,.025), 0 0 0 58px rgba(232,211,165,.02); }
+    .hero::after { bottom: -270px; right: -150px; width: 540px; height: 540px; box-shadow: 0 0 0 30px rgba(232,211,165,.025), 0 0 0 65px rgba(232,211,165,.02); }
+    .hero-content { max-width: 850px; position: relative; z-index: 2; animation: riseIn 1.1s ease both; }
+    .hero-kicker { color: var(--gold-light); letter-spacing: .28em; text-transform: uppercase; font-size: .72rem; font-weight: 700; }
+    .hero h1 { margin: 23px 0 12px; font: 400 clamp(3.35rem, 9vw, 7.1rem)/.98 var(--script); color: #fff8ed; text-shadow: 0 5px 30px rgba(0,0,0,.18); }
+    .hero-subtitle { margin: 18px auto 0; color: rgba(255,250,242,.84); font: 400 clamp(1rem, 2vw, 1.25rem)/1.6 var(--serif); }
+    .hero-divider { display: flex; align-items: center; justify-content: center; gap: 13px; margin: 28px 0; color: var(--gold-light); }
+    .hero-divider span { width: 60px; height: 1px; background: rgba(232,211,165,.55); }
+    .hero-note { color: rgba(255,250,242,.72); font-size: .91rem; max-width: 520px; margin: 0 auto 30px; }
+    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 12px 22px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .88rem;
+      transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,.16); }
+    .btn-gold { background: linear-gradient(135deg, #e8d3a5, #c7a264); color: var(--wine-deep); }
+    .btn-outline { color: var(--cream); border-color: rgba(255,250,242,.44); background: rgba(255,255,255,.05); }
+    .hero-bottom { position: absolute; bottom: 26px; left: 0; right: 0; color: rgba(255,250,242,.62); font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; }
+    .sparkle { position: absolute; color: var(--gold-light); opacity: .65; animation: twinkle 3.2s ease-in-out infinite; }
+    .sparkle.s1 { top: 18%; left: 16%; font-size: 18px; }
+    .sparkle.s2 { top: 28%; right: 17%; font-size: 12px; animation-delay: .8s; }
+    .sparkle.s3 { bottom: 23%; left: 22%; font-size: 13px; animation-delay: 1.5s; }
+    .sparkle.s4 { bottom: 31%; right: 21%; font-size: 20px; animation-delay: .4s; }
+    .floating-heart { position: absolute; color: rgba(232,211,165,.3); font-size: 22px; animation: float 7s ease-in-out infinite; }
+    .floating-heart.h1 { left: 8%; top: 48%; }
+    .floating-heart.h2 { right: 8%; top: 58%; animation-delay: 2s; }
+
+    /* Navegación */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,250,242,.94);
+      border-bottom: 1px solid rgba(111,62,75,.12);
+      backdrop-filter: blur(16px);
+    }
+    .nav-inner { width: min(1160px, 100%); min-height: 65px; margin: 0 auto; padding: 8px 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { text-decoration: none; color: var(--wine); font: 500 1.35rem var(--script); white-space: nowrap; }
+    .nav-links { display: flex; align-items: center; gap: 19px; overflow-x: auto; scrollbar-width: none; }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a { color: #765d63; text-decoration: none; font-size: .76rem; font-weight: 700; white-space: nowrap; transition: color .2s; }
+    .nav-links a:hover { color: var(--wine); }
+
+    /* Carta */
+    .letter-section { background: linear-gradient(180deg, #fbf2e8, #fffaf2); }
+    .letter-wrap { max-width: 880px; margin: 0 auto; }
+    .envelope-shell {
+      position: relative;
+      padding: 24px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #7a354d, #4b172b 65%, #3b1424);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .envelope-shell::before { content: ''; position: absolute; inset: 12px; border: 1px solid rgba(232,211,165,.35); border-radius: 15px; pointer-events: none; }
+    .envelope-shell::after { content: '✦'; position: absolute; right: 32px; top: 23px; color: rgba(232,211,165,.6); font-size: 18px; }
+    .envelope-front { text-align: center; color: var(--cream); padding: 45px 20px 42px; position: relative; z-index: 1; }
+    .envelope-icon { font-size: 2.6rem; display: block; margin-bottom: 8px; filter: drop-shadow(0 5px 10px rgba(0,0,0,.18)); }
+    .envelope-front h3 { font: 400 clamp(2rem, 5vw, 3rem) var(--script); margin: 0 0 8px; color: #fff4e3; }
+    .envelope-front p { margin: 0 auto 22px; max-width: 490px; color: rgba(255,250,242,.75); font-size: .9rem; }
+    .letter-paper {
+      display: none;
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: clamp(25px, 5vw, 52px);
+      border-radius: 9px;
+      color: #513b3e;
+      background: repeating-linear-gradient(0deg, #fffdf8, #fffdf8 34px, #f7eee3 35px, #fffdf8 36px);
+      box-shadow: 0 15px 38px rgba(27,8,17,.24);
+      transform-origin: top center;
+    }
+    .letter-paper.open { display: block; animation: letterOpen .75s cubic-bezier(.2,.8,.2,1) both; }
+    .letter-content { opacity: 0; }
+    .letter-paper.open .letter-content { animation: fadeUp .9s .25s ease forwards; }
+    .letter-topline { text-align: center; color: var(--rose); font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 22px; }
+    .letter-paper p { font: 400 clamp(.97rem, 1.7vw, 1.07rem)/1.9 var(--serif); margin: 0 0 17px; }
+    .letter-paper .letter-greeting { font: 600 1.4rem var(--serif); color: var(--wine); }
+    .letter-signoff { margin-top: 24px; text-align: center; color: var(--wine); font: 400 2.25rem var(--script); }
+    .letter-seal { text-align: center; color: var(--rose); margin-top: 10px; font-size: 1.25rem; }
+
+    /* Notas */
+    .notes-section { background: #f8efe5; }
+    .notes-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px; align-items: stretch; }
+    .note-card { min-height: 205px; border: 0; border-radius: 5px 5px 14px 5px; padding: 0; text-align: left; cursor: pointer; color: var(--ink); background: transparent; perspective: 900px; }
+    .note-face {
+      position: relative;
+      height: 100%; min-height: 205px;
+      padding: 22px 18px;
+      background: #fffdf7;
+      border: 1px solid rgba(125,86,75,.15);
+      box-shadow: 0 9px 22px rgba(73,42,45,.08);
+      transform: rotate(var(--tilt, -1deg));
+      transition: transform .3s ease, box-shadow .3s ease;
+      overflow: hidden;
+    }
+    .note-card:nth-child(2) { --tilt: 1.2deg; }
+    .note-card:nth-child(3) { --tilt: -.5deg; }
+    .note-card:nth-child(4) { --tilt: 1deg; }
+    .note-card:nth-child(5) { --tilt: -.9deg; }
+    .note-card:hover .note-face, .note-card[aria-expanded="true"] .note-face { transform: translateY(-6px) rotate(0); box-shadow: 0 18px 30px rgba(73,42,45,.13); }
+    .note-tape { position: absolute; top: -1px; left: 50%; transform: translateX(-50%); width: 58px; height: 15px; background: rgba(199,162,100,.48); clip-path: polygon(0 0,100% 0,94% 100%,6% 100%); }
+    .note-number { color: var(--gold); font: 600 .75rem var(--serif); letter-spacing: .15em; }
+    .note-symbol { position: absolute; right: 16px; top: 22px; font-size: 1.2rem; opacity: .8; }
+    .note-face h3 { color: var(--wine); font: 600 1.13rem/1.3 var(--serif); margin: 16px 0 9px; }
+    .note-hint { color: var(--muted); font-size: .76rem; }
+    .note-full { display: none; grid-column: 1 / -1; padding: 22px 26px; border-left: 3px solid var(--gold); background: rgba(255,253,247,.9); color: #644e52; box-shadow: 0 8px 24px rgba(73,42,45,.06); animation: fadeUp .35s ease both; }
+    .note-full.visible { display: block; }
+    .note-full h4 { margin: 0 0 7px; color: var(--wine); font: 600 1.25rem var(--serif); }
+    .note-full p { margin: 0; }
+    .notes-foot { margin: 28px auto 0; text-align: center; color: var(--muted); font: italic 1.08rem var(--serif); }
+
+    /* Línea del tiempo */
+    .timeline-section { background: var(--cream); }
+    .timeline { position: relative; max-width: 930px; margin: 0 auto; }
+    .timeline::before { content: ''; position: absolute; top: 8px; bottom: 8px; left: 50%; width: 1px; background: linear-gradient(var(--gold-light), var(--rose), var(--gold-light)); transform: translateX(-50%); }
+    .memory { width: 50%; position: relative; padding: 0 42px 42px 0; }
+    .memory:nth-child(even) { margin-left: 50%; padding: 0 0 42px 42px; }
+    .memory::before { content: '♥'; position: absolute; z-index: 2; top: 18px; right: -10px; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; color: var(--wine); background: var(--gold-light); font-size: .62rem; box-shadow: 0 0 0 6px var(--cream); }
+    .memory:nth-child(even)::before { right: auto; left: -10px; }
+    .memory-card { position: relative; padding: 25px 25px 23px; background: var(--paper); border: 1px solid rgba(128,84,91,.13); border-radius: 13px 13px 13px 4px; box-shadow: 0 13px 34px rgba(73,42,45,.07); transition: transform .25s, box-shadow .25s; }
+    .memory:nth-child(even) .memory-card { border-radius: 13px 13px 4px 13px; }
+    .memory-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(73,42,45,.11); }
+    .memory-date { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 10px; color: #9a7444; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .memory-card h3 { margin: 0 0 12px; color: var(--wine); font: 600 1.32rem/1.3 var(--serif); }
+    .memory-card p { color: #725e62; font-size: .9rem; line-height: 1.8; margin: 0 0 11px; }
+    .memory-card p:last-child { margin-bottom: 0; }
+    .memory-quote { margin-top: 14px !important; padding-top: 13px; border-top: 1px solid var(--line); color: var(--wine) !important; font: italic 1rem/1.6 var(--serif) !important; }
+    .memory-art {
+      display: flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 56px; margin: 0 0 17px; border-radius: 8px;
+      color: var(--wine-soft); background: linear-gradient(120deg, #f7eee4, #fbf6ed);
+      font-size: 1.6rem; letter-spacing: .12em;
+    }
+    .memory-stamp { position: absolute; right: 17px; top: 16px; opacity: .16; font-size: 1.6rem; }
+    .memory:nth-child(4) .memory-art { background: linear-gradient(120deg, #f2e7d8, #fcf5e8); }
+    .memory:nth-child(5) .memory-art { background: radial-gradient(circle at 70% 20%, #f7e5cf, #f3e6e1 68%); }
+    .memory:nth-child(8) .memory-art { background: linear-gradient(120deg, #faeeee, #f5e6dc); }
+
+    /* Fotos */
+    .gallery-section { background: #f8efe5; }
+    .gallery-note { max-width: 650px; margin: -22px auto 35px; text-align: center; color: var(--muted); font-size: .88rem; }
+    .photo-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+    .photo-slot {
+      min-height: 190px; position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center;
+      padding: 18px 12px; text-align: center; color: #977f7f;
+      background: #fffdf8; border: 1px dashed rgba(140,94,92,.38); border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(73,42,45,.05);
+      overflow: hidden;
+    }
+    .photo-slot::before { content: ''; position: absolute; inset: 7px; border: 1px solid rgba(199,162,100,.24); border-radius: 4px; pointer-events: none; }
+    .photo-slot .camera { font-size: 1.7rem; margin-bottom: 5px; opacity: .7; }
+    .photo-slot strong { color: var(--wine-soft); font: 600 .94rem var(--serif); }
+    .photo-slot small { font-size: .68rem; margin-top: 4px; color: #a18d8e; }
+    .gallery-footer { margin-top: 22px; color: #947f80; text-align: center; font-size: .8rem; }
+
+    /* Música */
+    .music-section { background: linear-gradient(145deg, #4b172b, #35101f); color: var(--cream); overflow: hidden; }
+    .music-section::before { content: '♫'; position: absolute; right: 5%; top: 2%; font: 400 18rem var(--serif); color: rgba(232,211,165,.045); transform: rotate(-13deg); }
+    .music-section .section-heading h2 { color: var(--cream); }
+    .music-section .section-heading p { color: rgba(255,250,242,.68); }
+    .music-section .section-heading .eyebrow { color: var(--gold-light); }
+    .music-card { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: 25px; border: 1px solid rgba(232,211,165,.2); border-radius: 18px; background: rgba(255,255,255,.06); box-shadow: 0 20px 45px rgba(0,0,0,.16); }
+    .music-top { display: flex; gap: 18px; align-items: center; margin-bottom: 20px; }
+    .vinyl { width: 88px; height: 88px; flex: 0 0 88px; border-radius: 50%; display: grid; place-items: center; color: var(--gold-light); background: repeating-radial-gradient(circle, #24151c 0 3px, #38202a 4px 6px); box-shadow: 0 7px 20px rgba(0,0,0,.27); animation: spin 10s linear infinite; animation-play-state: paused; }
+    .vinyl::after { content: '♥'; width: 27px; height: 27px; display: grid; place-items: center; border-radius: 50%; background: var(--gold-light); color: var(--wine); font-size: .8rem; }
+    .music-card.playing .vinyl { animation-play-state: running; }
+    .music-meta h3 { margin: 0 0 4px; font: 600 1.55rem var(--serif); color: #fff7e9; }
+    .music-meta p { margin: 0; color: rgba(255,250,242,.7); font-size: .85rem; }
+    .spotify-frame { width: 100%; height: 152px; display: block; border: 0; border-radius: 12px; background: #21151b; }
+    .music-footnote { color: rgba(255,250,242,.58); font-size: .75rem; margin: 13px 2px 0; }
+    .spotify-link { display: inline-block; margin: 10px 2px 0; color: var(--gold-light); font-size: .8rem; text-decoration-color: rgba(232,211,165,.5); }
+
+    /* Año nuevo */
+    .newyear-section { padding-top: 105px; padding-bottom: 105px; background: radial-gradient(ellipse at 50% 20%, #fff3e4, #f8eadf 65%, #f5e8df); overflow: hidden; }
+    .newyear-card { max-width: 880px; margin: 0 auto; padding: clamp(28px, 6vw, 58px); text-align: center; position: relative; border-radius: 20px; border: 1px solid rgba(199,162,100,.45); background: rgba(255,253,248,.82); box-shadow: var(--shadow); }
+    .newyear-card::before, .newyear-card::after { content: '✦'; position: absolute; color: var(--gold); opacity: .65; font-size: 2.1rem; }
+    .newyear-card::before { left: 24px; top: 18px; }
+    .newyear-card::after { right: 24px; bottom: 18px; }
+    .newyear-card h2 { margin: 7px 0 8px; color: var(--wine); font: 400 clamp(2.7rem, 8vw, 5.5rem)/1 var(--script); }
+    .newyear-card .year-sub { color: #9b7775; text-transform: uppercase; letter-spacing: .2em; font-size: .7rem; font-weight: 700; }
+    .newyear-card > p { max-width: 600px; margin: 19px auto; color: #765e62; }
+    .countdown-label { margin: 25px 0 12px; color: #98744b; font-size: .72rem; letter-spacing: .15em; text-transform: uppercase; font-weight: 700; }
+    .countdown { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 0 auto 24px; }
+    .time-unit { min-width: 82px; padding: 12px 10px 10px; border-radius: 10px; background: #f5eae0; border: 1px solid rgba(199,162,100,.25); }
+    .time-unit strong { display: block; color: var(--wine); font: 600 1.85rem var(--serif); line-height: 1.15; }
+    .time-unit span { color: #987e7e; font-size: .64rem; letter-spacing: .1em; text-transform: uppercase; }
+    .newyear-letter { max-width: 620px; margin: 24px auto 0; padding: 21px 25px; border-top: 1px solid rgba(199,162,100,.35); color: #6b5358; font: italic 1.12rem/1.85 var(--serif); }
+    .newyear-sign { color: var(--wine); font: 400 2rem var(--script); margin-top: 13px; }
+    .fireworks { display: flex; justify-content: center; gap: 15px; margin-top: 14px; color: var(--gold); font-size: 1.25rem; }
+
+    footer { padding: 34px 20px 42px; color: rgba(255,250,242,.72); text-align: center; background: var(--wine-deep); }
+    footer .script { display: block; color: var(--gold-light); font-size: 2.1rem; margin-bottom: 4px; }
+    footer small { font-size: .72rem; letter-spacing: .06em; }
+    .back-top { display: inline-block; margin-top: 15px; color: var(--gold-light); text-decoration: none; font-size: .75rem; }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.revealed { opacity: 1; transform: translateY(0); }
+    @keyframes riseIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes twinkle { 0%,100% { opacity: .28; transform: scale(.8); } 50% { opacity: .95; transform: scale(1.2); } }
+    @keyframes float { 0%,100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-18px) rotate(8deg); } }
+    @keyframes letterOpen { from { opacity: 0; transform: perspective(900px) rotateX(-12deg) translateY(15px); } to { opacity: 1; transform: perspective(900px) rotateX(0) translateY(0); } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 900px) {
+      .notes-grid { grid-template-columns: repeat(3, 1fr); }
+      .photo-grid { grid-template-columns: repeat(3, 1fr); }
+      .nav-inner { align-items: flex-start; flex-direction: column; gap: 2px; padding-top: 7px; padding-bottom: 9px; }
+      .nav-links { width: 100%; gap: 17px; padding: 3px 0; }
+    }
+    @media (max-width: 650px) {
+      .section { padding: 76px 17px; }
+      .hero { min-height: 690px; padding-top: 110px; }
+      .hero h1 { font-size: clamp(3.4rem, 16vw, 5.2rem); }
+      .hero-note { font-size: .85rem; }
+      .hero::before { width: 300px; height: 300px; }
+      .hero::after { width: 350px; height: 350px; }
+      .nav-inner { padding-left: 17px; padding-right: 17px; }
+      .nav-links a { font-size: .72rem; }
+      .envelope-shell { padding: 16px; }
+      .envelope-front { padding: 38px 12px 32px; }
+      .letter-paper { padding: 24px 21px; }
+      .notes-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .note-card, .note-face { min-height: 185px; }
+      .note-face { padding: 20px 15px; }
+      .timeline::before { left: 10px; }
+      .memory, .memory:nth-child(even) { width: 100%; margin-left: 0; padding: 0 0 25px 34px; }
+      .memory::before, .memory:nth-child(even)::before { left: 0; right: auto; top: 17px; }
+      .memory-card, .memory:nth-child(even) .memory-card { border-radius: 12px 12px 12px 4px; padding: 21px 19px; }
+      .photo-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .photo-slot { min-height: 155px; }
+      .music-card { padding: 19px; }
+      .vinyl { width: 68px; height: 68px; flex-basis: 68px; }
+      .music-meta h3 { font-size: 1.25rem; }
+      .spotify-frame { height: 152px; }
+      .time-unit { min-width: 69px; }
+      .time-unit strong { font-size: 1.5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
 </head>
-
 <body>
-
-<div id="snow"></div>
-
-<!-- PORTADA -->
-
-<header class="hero">
-  <div class="hero-decoration star-one">✦</div>
-  <div class="hero-decoration star-two">✧</div>
-
-  <div class="hero-content">
-    <div class="eyebrow">UNA HISTORIA MUY BONITA</div>
-
-    <h1>Qué bonito <em>coincidir</em> contigo</h1>
-
-    <p class="hero-description">
-      Hay personas que llegan a nuestra vida y,
-      sin darse cuenta, hacen que los días sean
-      un poquito más especiales.
-    </p>
-
-    <button class="start-btn"
-      onclick="document.getElementById('historia').scrollIntoView({behavior:'smooth'})">
-      Hay algo que quiero mostrarte ♡
-    </button>
-  </div>
-
-  <div class="scroll-indicator">UNA PEQUEÑA HISTORIA · ↓</div>
-</header>
-
-<!-- HISTORIA -->
-
-<section class="story" id="historia">
-
-  <div class="section-heading">
-    <span>CAPÍTULO I</span>
-    <h2>Todo comenzó...</h2>
-    <p>Porque algunas coincidencias terminan convirtiéndose en recuerdos.</p>
-  </div>
-
-  <div class="timeline">
-
-    <article class="timeline-item">
-      <div class="timeline-date">17 DE JULIO · 2026</div>
-      <h3>El primer encuentro</h3>
-      <p>
-        Nuestra primera vez viéndonos. Digamos que
-        las circunstancias no fueron precisamente
-        las mejores JAJAJA, pero quién iba a imaginar
-        lo bonito que vendría después.
-      </p>
-    </article>
-
-    <article class="timeline-item">
-      <div class="timeline-date">10 DE AGOSTO · 2026</div>
-      <h3>Una salida inesperada</h3>
-      <p>
-        Una pequeña celebración, una visita de la nada
-        y una salida a comer. De esos planes que no
-        se organizan, pero terminan siendo especiales.
-      </p>
-    </article>
-
-    <article class="timeline-item">
-      <div class="timeline-date">DICIEMBRE · 2026</div>
-      <h3>Qué bonito coincidir</h3>
-      <p>
-        Mirar atrás y darme cuenta de todos los
-        momentos, las risas y las pequeñas cosas
-        que han hecho especial este tiempo.
-      </p>
-    </article>
-
-    <article class="timeline-item">
-      <div class="timeline-date">2027 · UN NUEVO CAPÍTULO</div>
-      <h3>Lo que está por venir</h3>
-      <p>
-        No sé exactamente qué nos espera,
-        pero me hace mucha ilusión pensar
-        en los nuevos recuerdos que podemos crear.
-      </p>
-    </article>
-
-  </div>
-</section>
-
-<!-- GALERÍA -->
-
-<section class="gallery-section" id="recuerdos">
-
-  <div class="section-heading">
-    <span>CAPÍTULO II</span>
-    <h2>Nuestros recuerdos</h2>
-    <p>Pequeños momentos que merecen quedarse.</p>
-  </div>
-
-  <p class="gallery-intro">
-    Cada fotografía guarda un instante.
-    Y cada instante tiene una pequeña historia.
-    Aquí iremos reuniendo todos esos recuerdos.
-  </p>
-
-  <div class="gallery-grid" id="gallery"></div>
-
-</section>
-
-<!-- MUSICA -->
-
-<section class="music-section">
-
-  <div class="section-heading">
-    <span>CAPÍTULO III</span>
-    <h2>Una canción especial</h2>
-    <p>Hay canciones que, sin quererlo, terminan recordándonos a alguien.</p>
-  </div>
-
-  <div class="music-card">
-
-    <div class="vinyl">
-      <div class="vinyl-center"></div>
+  <header class="hero" id="inicio">
+    <span class="sparkle s1">✧</span><span class="sparkle s2">✦</span>
+    <span class="sparkle s3">✧</span><span class="sparkle s4">✦</span>
+    <span class="floating-heart h1">♡</span><span class="floating-heart h2">♡</span>
+    <div class="hero-content">
+      <div class="hero-kicker">Un pequeño lugar para nosotros</div>
+      <h1>Qué bonito<br>coincidir contigo</h1>
+      <div class="hero-divider"><span></span> ♥ <span></span></div>
+      <p class="hero-subtitle">Hay personas que hacen especial cualquier momento.</p>
+      <p class="hero-note">Y luego estás tú, que has convertido tantas casualidades, risas y planes inesperados en recuerdos que quiero guardar.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#carta">Descubrir nuestra pequeña historia <span>♡</span></a>
+        <a class="btn btn-outline" href="#recuerdos">Ver nuestros recuerdos</a>
+      </div>
     </div>
+    <div class="hero-bottom">Hecho con muchísimo cariño · 2026</div>
+  </header>
 
-    <h3>neo roneo</h3>
-    <p>rusowsky · LATIN MAFIA</p>
-
-    <p class="music-message">
-      Nuestra pequeña banda sonora. ♡
-    </p>
-
-    <a class="music-link"
-       href="https://open.spotify.com/search/neo%20roneo%20rusowsky%20latin%20mafia"
-       target="_blank"
-       rel="noopener noreferrer">
-      Escuchar nuestra canción ♡
-    </a>
-
-  </div>
-</section>
-
-<!-- CARTA -->
-
-<section class="letter-section">
-
-  <div class="section-heading">
-    <span>CAPÍTULO IV</span>
-    <h2>Algo que quiero decirte...</h2>
-    <p>Hay palabras que merecen un espacio especial.</p>
-  </div>
-
-  <div class="letter-box">
-
-    <h3>Para ti ♡</h3>
-
-    <p>
-      A veces las personas aparecen de maneras inesperadas
-      y terminan haciendo que la vida tenga momentos
-      que uno quisiera guardar para siempre.
-    </p>
-
-    <button class="reveal-btn" id="letter-button">
-      Abrir mi pequeña carta
-    </button>
-
-    <div class="hidden-letter" id="hidden-letter">
-      <p>
-        No quería dejar que terminara este año sin
-        dedicarte un pequeño espacio.
-
-        <br><br>
-
-        Gracias por las risas, por las conversaciones,
-        por los momentos espontáneos y por cada detalle
-        que ha hecho que conocerte sea algo tan bonito.
-
-        <br><br>
-
-        Me alegra muchísimo que nuestros caminos
-        se hayan cruzado.
-
-        <br><br>
-
-        Y si algo deseo para este nuevo año,
-        es que podamos seguir compartiendo momentos,
-        descubriendo cosas y creando recuerdos.
-
-        <br><br>
-
-        Qué bonito coincidir contigo. ♡
-      </p>
+  <nav class="nav" aria-label="Navegación principal">
+    <div class="nav-inner">
+      <a class="brand" href="#inicio">Qué bonito coincidir contigo</a>
+      <div class="nav-links">
+        <a href="#carta">La cartita</a>
+        <a href="#notas">Pequeñas cosas</a>
+        <a href="#recuerdos">Nuestra historia</a>
+        <a href="#fotos">Fotografías</a>
+        <a href="#cancion">Nuestra canción</a>
+        <a href="#2027">2027 ✨</a>
+      </div>
     </div>
+  </nav>
 
-  </div>
-</section>
+  <main>
+    <section class="section letter-section" id="carta">
+      <div class="section-inner letter-wrap">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Antes de comenzar</span>
+          <h2>Una cartita para ti</h2>
+          <p>Hay algunas cosas que quería decirte antes de que empieces a recorrer estos recuerdos.</p>
+        </div>
+        <div class="envelope-shell reveal">
+          <div class="envelope-front" id="envelopeFront">
+            <span class="envelope-icon">💌</span>
+            <h3>Para mi bola de mi vida</h3>
+            <p>Preparé este pequeño rincón pensando en ti. Cuando estés lista, hay una cartita esperándote.</p>
+            <button class="btn btn-gold" id="openLetter" type="button" aria-controls="letterPaper" aria-expanded="false">Abrir mi primera cartita <span>♡</span></button>
+          </div>
+          <article class="letter-paper" id="letterPaper" aria-live="polite">
+            <div class="letter-content">
+              <div class="letter-topline">Una cartita escrita con cariño</div>
+              <p class="letter-greeting">Holaaaa, bola de mi vida. ❤️</p>
+              <p>Quería darte una súper sorpresa, de esas que tanto me hace ilusión prepararte y que espero poder seguir dándote durante toda mi vida.</p>
+              <p>Esta página está inspirada especialmente en ti, en nosotros y en todos esos momentos que hemos ido construyendo. Quiero que sea un pequeño lugar donde podamos recordar nuestra historia, revivir nuestras locuras y encontrar muchas cositas que quizás nos hagan sonreír otra vez. Jiji.</p>
+              <p>Pero antes de que empieces a descubrir todo lo que preparé, quería decirte algo: estoy muy feliz y agradecido desde el momento en que te conocí.</p>
+              <p>No puedo evitar pensar en por qué las películas, los libros, las series y hasta los sueños nos cuentan que las mejores historias de amor comienzan con un flechazo, una chispa instantánea o una gran explosión. Pero después te conocí y entendí que quizás nos habían contado las cosas de una manera equivocada.</p>
+              <p>Contigo descubrí que las historias más bonitas también pueden comenzar con salidas inesperadas y convertirse en viajes de descubrimiento mutuo; historias llenas de locuras, risas, bromas y momentos que, sin darnos cuenta, terminan significando muchísimo.</p>
+              <p>Historias que no necesitan tenerlo todo resuelto desde el principio, porque se construyen poquito a poquito, con paciencia, tiempo y ganas de seguir conociéndose.</p>
+              <p>Así que gracias. Gracias por cada conversación cotidiana, cada mensaje, cada audio, cada foto y por todos esos momentos sencillos que, contigo, terminan siendo mucho más que eso.</p>
+              <p>Y gracias también por esa hermosa sonrisa y esos ojitos tan preciosos que, de alguna manera, me hicieron querer mirar mucho más allá.</p>
+              <p>Ahora que te conozco y que he podido descubrir tantas cositas de ti, puedo decirte algo que me nace de lo más profundo del corazón:</p>
+              <p style="text-align:center; color:#4b172b; font-weight:700; letter-spacing:.08em;">TE AMO. ❤️</p>
+              <div class="letter-signoff">Y qué bonito ha sido coincidir contigo.</div>
+              <div class="letter-seal">♥</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<!-- FINAL -->
+    <section class="section notes-section" id="notas">
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Pequeños detalles</span>
+          <h2>Pequeñas cosas que me hacen enamorarme de ti</h2>
+          <p>Algunas de las tantas razones por las que me encanta seguir descubriéndote.</p>
+        </div>
+        <div class="notes-grid reveal" id="notesGrid">
+          <button class="note-card" type="button" data-note="0" aria-expanded="false" aria-controls="noteFull">
+            <span class="note-face"><span class="note-tape"></span><span class="note-number">01 · UNA SONRISA</span><span class="note-symbol">♡</span><h3>Tu sonrisa</h3><span class="note-hint">Toca para leer esta notita ✧</span></span>
+          </button>
+          <button class="note-card" type="button" data-note="1" aria-expanded="false" aria-controls="noteFull">
+            <span class="note-face"><span class="note-tape"></span><span class="note-number">02 · TU ESENCIA</span><span class="note-symbol">✿</span><h3>Tu forma de ser</h3><span class="note-hint">Toca para leer esta notita ✧</span></span>
+          </button>
+          <button class="note-card" type="button" data-note="2" aria-expanded="false" aria-controls="noteFull">
+            <span class="note-face"><span class="note-tape"></span><span class="note-number">03 · LO QUE SIENTO</span><span class="note-symbol">♡</span><h3>Lo que me haces sentir</h3><span class="note-hint">Toca para leer esta notita ✧</span></span>
+          </button>
+          <button class="note-card" type="button" data-note="3" aria-expanded="false" aria-controls="noteFull">
+            <span class="note-face"><span class="note-tape"></span><span class="note-number">04 · TUS LOCURAS</span><span class="note-symbol">☺</span><h3>Tus pequeñas locuras</h3><span class="note-hint">Toca para leer esta notita ✧</span></span>
+          </button>
+          <button class="note-card" type="button" data-note="4" aria-expanded="false" aria-controls="noteFull">
+            <span class="note-face"><span class="note-tape"></span><span class="note-number">05 · NOSOTROS</span><span class="note-symbol">✦</span><h3>Lo que quiero para nosotros</h3><span class="note-hint">Toca para leer esta notita ✧</span></span>
+          </button>
+          <div class="note-full" id="noteFull" aria-live="polite">
+            <h4 id="noteFullTitle">Tu sonrisa</h4>
+            <p id="noteFullText"></p>
+          </div>
+        </div>
+        <p class="notes-foot reveal">Y podría seguir escribiendo muchas más… ♡</p>
+      </div>
+    </section>
 
-<section class="final-section">
+    <section class="section timeline-section" id="recuerdos">
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Un pequeño viaje por nosotros</span>
+          <h2>Nuestra historia, recuerdo por recuerdo</h2>
+          <p>No son solamente fechas. Son pedacitos de momentos que, por alguna razón, se quedaron para siempre conmigo.</p>
+        </div>
+        <div class="timeline">
+          <article class="memory reveal">
+            <div class="memory-card">
+              <span class="memory-stamp">✦</span>
+              <div class="memory-art" aria-hidden="true">🌙　🍟　♡</div>
+              <div class="memory-date">17 de julio de 2026</div>
+              <h3>Un encuentro inesperado</h3>
+              <p>Aquella noche en la discoteca, verte y hablarte inesperadamente fue una verdadera locura que agradeceré por siempre. Tal vez no fue la manera más adecuada de conocernos; quizás fue una de las más chistosas y vergonzosas, JAJAJA. Pero, a pesar de todo eso, fue bonito.</p>
+              <p>Fue bonito poder saber un poquito más de ti, descubrir lo grandiosa que eres y conocer esos pequeños aspectos de tu persona que, sin saberlo, terminarían significando tanto para mí.</p>
+              <p>Cada cosa que hablamos y cada pequeño momento de aquella noche me acompañarán siempre. Recuerdo escuchar tu risa por primera vez mientras me devoraba esas papas con pollo, y también recuerdo cómo me cuidaste.</p>
+              <p>Quién diría que, en medio de una situación tan inesperada y de una manera que jamás habría imaginado, nacería algo que no pensé que llegaría a crecer tanto.</p>
+              <p class="memory-quote">Aunque no fue el comienzo más convencional, fue nuestro comienzo. ❤️</p>
+            </div>
+          </article>
 
-  <div class="eyebrow">UN NUEVO COMIENZO · 2027</div>
+          <article class="memory reveal">
+            <div class="memory-card">
+              <span class="memory-stamp">♡</span>
+              <div class="memory-art" aria-hidden="true">🎶　🍰　🥤</div>
+              <div class="memory-date">10 de agosto de 2026</div>
+              <h3>Nuestra primera salida</h3>
+              <p>Nuestra primera cita, o mejor dicho, esa salida que tanto amo recordar.</p>
+              <p>No sé si iba a Conocoto o a Sangolquí, JAJAJA, pero lo más importante era que iba a verte. Y eso, sin duda, hacía que cualquier destino valiera la pena.</p>
+              <p>Fue bonito poder conversar contigo, escuchar música mientras cantabas y disfrutabas del momento. Planear dónde comer y luego ir por un postre son de esas pequeñas cosas que todavía me hacen muy feliz cuando las recuerdo.</p>
+              <p>Y cómo olvidar descubrir que te gusta el Fuze Tea con Guitig. JAJAJA. Sin duda, hay detalles que se quedan grabados por alguna razón.</p>
+              <p class="memory-quote">Si el 17 de julio fue una casualidad inesperada, el 10 de agosto fue una noche en la que tuve aún más ganas de seguir descubriéndote. ❤️</p>
+            </div>
+          </article>
 
-  <h2>
-    Y qué bonito sería seguir
-    <em>coincidiendo.</em>
-  </h2>
+          <article class="memory reveal">
+            <div class="memory-card">
+              <span class="memory-stamp">📸</span>
+              <div class="memory-art" aria-hidden="true">🎓　💧　📷</div>
+              <div class="memory-date">18 de agosto de 2026</div>
+              <h3>Nuestra primera foto</h3>
+              <p>El día en que me acompañaste en mi primer día de universidad. Aunque quizás para ti fue un día más, para mí se convirtió en un recuerdo que siempre voy a guardar con muchísimo cariño.</p>
+              <p>Reírnos, conversar y pasarla tan bonito hizo que los nervios se me olvidaran por un ratito… aunque no del todo, porque terminé regando toda el agua de lo nerviosísimo que estaba. JAJAJA.</p>
+              <p>Fue uno de esos momentos sencillos que terminan convirtiéndose en algo enorme. Y cómo olvidar que ese día también tuvimos nuestra primera foto juntos, una pequeña captura de un momento que hoy significa muchísimo para mí.</p>
+              <p class="memory-quote">Nuestra primera foto, uno de tantos recuerdos que espero seguir coleccionando contigo. ❤️</p>
+            </div>
+          </article>
 
-  <p>
-    Un año termina y otro comienza.
-    No sabemos todo lo que viene,
-    pero hay personas con las que hace ilusión
-    descubrirlo.
-  </p>
+          <article class="memory reveal">
+            <div class="memory-card">
+              <span class="memory-stamp">⚽</span>
+              <div class="memory-art" aria-hidden="true">⚽　🏆　✦</div>
+              <div class="memory-date">23 de agosto de 2026</div>
+              <h3>El fichaje bomba al mejor equipo: PARKER</h3>
+              <p>¡El fichaje bomba de la temporada! Sin duda, una de las mejores decisiones que pude haber tomado: llegar al mejor equipo, PARKER. JAJAJA.</p>
+              <p>Pero más allá de todo, lo que hizo este momento tan especial fue poder conocer y acercarme un poquito más a tu familia. Compartir con ustedes, formar parte de esos momentos y sentirme incluido es algo que valoro muchísimo.</p>
+              <p>Gracias por abrirme las puertas y permitirme ser parte de algo tan bonito. No sabes lo feliz que me hace poder compartir también esta parte de tu vida.</p>
+              <p class="memory-quote">Definitivamente, el mejor fichaje no fue el que hizo PARKER, sino el que me permitió acercarme un poquito más a ti y a las personas que quieres. ❤️</p>
+            </div>
+          </article>
 
-  <div class="final-heart">♡</div>
+          <article class="memory reveal">
+            <div class="memory-card">
+              <span class="memory-stamp">✧</span>
+              <div class="memory-art" aria-hidden="true">🎆　✨　♡</div>
+              <div class="memory-date">5 de septiembre de 2026</div>
+              <h3>Una noche llena de luces</h3>
+              <p>Nuestra primera fiesta de Guápulo juntos.</p>
+              <p>Verte sonreír, bailar y simplemente ser tú me robó por completo el corazón. Estaba tan embobado contigo que, entre tantas distracciones, terminé perdiendo mis guantes. JAJAJA. Creo que ya te imaginarás cuál era mi verdadera distracción.</p>
+              <p>Mi pequeña princesa bonita, recuerdo que, entre cada destello de los fuegos artificiales y los castillos, mis ojos siempre terminaban buscándote a ti. Me fijaba en el reflejo de aquellas luces en tus ojitos, porque no había espectáculo más bonito que verlos brillar mientras estabas tan feliz.</p>
+              <p class="memory-quote">Entre tantos fuegos artificiales, yo solo quería seguir mirando cómo brillaban tus ojitos. ❤️</p>
+            </div>
+          </article>
 
-</section>
+          <article class="memory reveal">
+            <div class="memory-card">
+              <span class="memory-stamp">🚲</span>
+              <div class="memory-art" aria-hidden="true">🚲　🌿　🥤</div>
+              <div class="memory-date">11 de septiembre de 2026</div>
+              <h3>Pedaleando contigo</h3>
+              <p>Nuestra ciclo ruta con agua de viejitas. JAJAJA. Sin duda, uno de los mejores planes de mi vida, porque pude compartirlo contigo.</p>
+              <p>No importa tanto el destino ni el camino que recorramos, cuando estoy a tu lado hasta los planes más sencillos se convierten en aventuras que quisiera repetir una y mil veces.</p>
+              <p>Escuchar tu risa es mil veces mejor que cualquier otra cosa. Verte disfrutar, conversar contigo y compartir esos pequeños instantes hacen que cada salida tenga algo especial.</p>
+              <p>Y tus ojos… nuevamente tus ojitos. ¿Qué puedo decir? Me encantan demasiado. Creo que nunca voy a cansarme de mirarlos y encontrar en ellos una razón más para sonreír.</p>
+              <p class="memory-quote">Si pudiera elegir una ruta para recorrer una y otra vez, elegiría cualquiera, siempre que sea contigo. ❤️</p>
+            </div>
+          </article>
 
-<footer>
-  HECHO CON MUCHO CARIÑO · 2026 — 2027
-</footer>
+          <article class="memory reveal">
+            <div class="memory-card">
+              <span class="memory-stamp">✝</span>
+              <div class="memory-art" aria-hidden="true">🕊️　♡　✦</div>
+              <div class="memory-date">10 de octubre de 2026</div>
+              <h3>Con la bendición de Dios</h3>
+              <p>La bendición de Dios en nuestra relación, JAJAJA. Y, por supuesto, ¡mi presentación oficial ante PARKER!</p>
+              <p>Sin duda, fue uno de esos días que guardaré con muchísimo cariño. Poder compartir más tiempo contigo, conocer un poquito más a tu familia y sentirme parte de esos momentos fue algo que me hizo inmensamente feliz.</p>
+              <p>Cada oportunidad de acercarme a las personas que quieres significa mucho para mí, porque también me permite conocer un poquito más de tu mundo y de todo aquello que forma parte de ti.</p>
+              <p>Gracias por hacerme parte de estos momentos, por compartir conmigo y por permitirme vivir experiencias tan bonitas a tu lado.</p>
+              <p class="memory-quote">Te amo. Y si algo tengo claro, es que cada momento que comparto contigo se convierte en un recuerdo que quisiera conservar para siempre. ❤️</p>
+            </div>
+          </article>
 
-<!-- VENTANA DE FOTOGRAFÍAS -->
+          <article class="memory reveal">
+            <div class="memory-card">
+              <span class="memory-stamp">🥤</span>
+              <div class="memory-art" aria-hidden="true">🥤　❤️　🥤</div>
+              <div class="memory-date">7 de noviembre de 2026</div>
+              <h3>Mis dos grandes amores</h3>
+              <p>Dicen que todos tenemos nuestras pequeñas adicciones y, al parecer, yo tengo dos que ocupan un lugar muy especial en mi corazón: TÚ Y LA COCA-COLA. JAJAJA.</p>
+              <p>Una me acompaña para refrescarme y la otra hace que cualquier momento sea mucho más bonito. Aunque, siendo sinceros, creo que ya sabes quién tiene el primer lugar.</p>
+              <p>Me encanta poder compartir contigo hasta las bromas más tontas, reírnos de cualquier ocurrencia y encontrar motivos para hacer especiales los días más cotidianos.</p>
+              <p>Porque si algo he aprendido contigo es que no hacen falta grandes planes para ser feliz; a veces basta con tu compañía, una buena conversación y, por supuesto, una Coca-Cola.</p>
+              <p class="memory-quote">Mi combinación favorita: tú, yo y una Coca-Cola. Aunque tú siempre serás mi favorita. ❤️</p>
+            </div>
+          </article>
 
-<div class="lightbox" id="lightbox">
+          <article class="memory reveal">
+            <div class="memory-card">
+              <span class="memory-stamp">🏡</span>
+              <div class="memory-art" aria-hidden="true">🏡　♡　☀️</div>
+              <div class="memory-date">17 de diciembre de 2026</div>
+              <h3>Juntitos y en familia</h3>
+              <p>Tiempo juntitos y en familia. Una de las cosas que más amo en la vida.</p>
+              <p>No necesito grandes planes ni ocasiones especiales para sentirme feliz. A veces, lo único que necesito es compartir un ratito contigo, reírnos, conversar y disfrutar de la compañía de las personas que queremos.</p>
+              <p>Poder vivir estos momentos a tu lado, compartir con tu familia y sentir esa alegría de estar juntos es algo que atesoro muchísimo.</p>
+              <p>Son esos instantes sencillos los que me recuerdan lo afortunado que me siento de tenerte en mi vida y lo bonito que es poder seguir creando recuerdos contigo.</p>
+              <p class="memory-quote">Porque, al final, una de las cosas que más quiero en esta vida es poder disfrutar de muchos más momentos juntitos, rodeados de las personas que amamos. ❤️</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-  <button class="close-lightbox" id="close-lightbox"
-    aria-label="Cerrar fotografía">×</button>
+    <section class="section gallery-section" id="fotos">
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Nuestros pedacitos de vida</span>
+          <h2>Un álbum de nosotros</h2>
+          <p>Quince espacios para esas fotografías que merecen quedarse aquí.</p>
+        </div>
+        <p class="gallery-note reveal">Por ahora dejé preparado el álbum. En la siguiente parte colocaremos las 15 fotografías originales que compartiste, en el orden que acordamos. ♡</p>
+        <div class="photo-grid reveal" id="photoGrid" aria-label="Espacios reservados para quince fotografías">
+          <div class="photo-slot"><span class="camera">📷</span><strong>Recuerdo 01</strong><small>Pronto irá una foto aquí</small></div>
+          <div class="photo-slot"><span class="camera">📷</span><strong>Recuerdo 02</strong><small>Pronto irá una foto aquí</small></div>
+          <div class="photo-slot"><span class="camera">📷</span><strong>Recuerdo 03</strong><small>Pronto irá una foto aquí</small></div>
+          <div class="photo-slot"><span class="camera">📷</span><strong>Recuerdo 04</strong><small>Pronto irá una foto aquí</small></div>
+          <div class="photo-slot"><span class="camera">📷</span><strong>Recuerdo 05</strong><small>Pronto irá una foto aquí</small></div>
+          <div class="photo-slot"><span class="camera">📷</span><strong>Recuerdo 06</strong><small>Pronto irá una foto aquí</small></div>
+          <div class="photo-slot"><span class="camera">📷</span><strong>Recuerdo 07</strong><small>Pronto irá una foto aquí</small></div>
+          <div class="photo-slot"><span class="camera">📷</span><strong>Recuerdo 08</strong><small>Pronto irá una foto aquí</small></div>
+          <div class="photo-slot"><span class="camera">📷</span><strong>Recuerdo 09</strong><small>Pronto irá una foto aquí</small></div>
+          <div class="photo-slot"><span class="camera">📷</span><strong>Recuerdo 10</strong><small>Pronto irá una foto aquí</small></div>
+          <div class="photo-slot"><span class="camera">📷</span><strong>Recuerdo 11</strong><small>Pronto irá una foto aquí</small></div>
+          <div class="photo-slot"><span class="camera">📷</span><strong>Recuerdo 12</strong><small>Pronto irá una foto aquí</small></div>
+          <div class="photo-slot"><span class="camera">📷</span><strong>Recuerdo 13</strong><small>Pronto irá una foto aquí</small></div>
+          <div class="photo-slot"><span class="camera">📷</span><strong>Recuerdo 14</strong><small>Pronto irá una foto aquí</small></div>
+          <div class="photo-slot"><span class="camera">📷</span><strong>Recuerdo 15</strong><small>Pronto irá una foto aquí</small></div>
+        </div>
+        <p class="gallery-footer">No son solo fotografías: son momentos que queremos poder volver a mirar. ✧</p>
+      </div>
+    </section>
 
-  <div class="lightbox-content">
-    <img id="lightbox-img" src="" alt="Nuestro recuerdo">
-    <h3 id="lightbox-title"></h3>
-    <p id="lightbox-text"></p>
-  </div>
+    <section class="section music-section" id="cancion">
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Dale play a este recuerdo</span>
+          <h2>Una canción para acompañarnos</h2>
+          <p>Hay canciones que, desde que las escuchas, empiezan a recordarte a alguien.</p>
+        </div>
+        <div class="music-card reveal" id="musicCard">
+          <div class="music-top">
+            <div class="vinyl" aria-hidden="true"></div>
+            <div class="music-meta">
+              <h3>neo roneo</h3>
+              <p>rusowsky, LATIN MAFIA</p>
+              <p style="margin-top:7px;color:#e8d3a5;font-size:.75rem;letter-spacing:.08em;">Nuestra canción ♡</p>
+            </div>
+          </div>
+          <iframe class="spotify-frame" src="https://open.spotify.com/embed/track/7zoVtzzASRtacCvgQKLFaS?utm_source=generator&theme=0" title="Reproductor de Spotify: neo roneo de rusowsky y LATIN MAFIA" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+          <p class="music-footnote">Pulsa reproducir cuando quieras escucharla. Spotify puede pedirte iniciar sesión o abrir la aplicación para escuchar la canción completa; la página no inicia música automáticamente.</p>
+          <a class="spotify-link" href="https://open.spotify.com/track/7zoVtzzASRtacCvgQKLFaS" target="_blank" rel="noopener noreferrer">Abrir «neo roneo» en Spotify ↗</a>
+        </div>
+      </div>
+    </section>
 
-</div>
+    <section class="section newyear-section" id="2027">
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Un capítulo nuevo</span>
+          <h2>Y que vengan más momentos bonitos</h2>
+          <p>Antes de que termine este pequeño recorrido, quería guardar unas palabras para despedir el año contigo.</p>
+        </div>
+        <div class="newyear-card reveal">
+          <div class="year-sub">Una despedida bonita para el</div>
+          <h2>2026 <span style="color:var(--gold);">✦</span> 2027</h2>
+          <p>Gracias por las risas, las salidas inesperadas, las conversaciones, las ocurrencias y cada instante que hizo especial este año.</p>
+          <div class="countdown-label" id="countdownLabel">Falta poquito para recibir el 2027</div>
+          <div class="countdown" id="countdown" aria-live="polite">
+            <div class="time-unit"><strong id="days">00</strong><span>Días</span></div>
+            <div class="time-unit"><strong id="hours">00</strong><span>Horas</span></div>
+            <div class="time-unit"><strong id="minutes">00</strong><span>Minutos</span></div>
+            <div class="time-unit"><strong id="seconds">00</strong><span>Segundos</span></div>
+          </div>
+          <div class="newyear-letter">No sé qué nos espera en este nuevo año, pero sí sé que me encanta seguir descubriendo momentos contigo. Espero que nos esperen muchas más risas, aventuras y recuerdos. Qué bonito fue coincidir contigo.<div class="newyear-sign">Con muchísimo cariño, para ti. ❤️</div></div>
+          <div class="fireworks" aria-hidden="true"><span>✧</span><span>✦</span><span>✧</span><span>✦</span><span>✧</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-<script>
+  <footer>
+    <span class="script">Qué bonito coincidir contigo</span>
+    <small>Un pequeño rincón hecho con cariño, para guardar lo bonito de coincidir. · 2026–2027</small>
+    <br><a class="back-top" href="#inicio">Volver al comienzo ↑</a>
+  </footer>
 
-/* NIEVE */
+  <script>
+    // Carta: se abre al pulsar el botón y revela el texto con una animación suave.
+    const openLetterButton = document.getElementById('openLetter');
+    const letterPaper = document.getElementById('letterPaper');
+    const envelopeFront = document.getElementById('envelopeFront');
 
-const snow = document.getElementById('snow');
+    openLetterButton.addEventListener('click', () => {
+      const isOpen = letterPaper.classList.contains('open');
+      if (!isOpen) {
+        letterPaper.classList.add('open');
+        envelopeFront.style.display = 'none';
+        openLetterButton.setAttribute('aria-expanded', 'true');
+      }
+    });
 
-for (let i = 0; i < 35; i++) {
-  const flake = document.createElement('span');
+    // Notitas: cada tarjeta muestra su texto al tocarla.
+    const notes = [
+      {
+        title: 'Tu sonrisa ❤️',
+        text: 'Nunca estuvo escrito en ningún lado, pero desde que sonríes, mi vida se ha convertido en algo mucho más bonito. Cada sonrisa tuya es un latido más, una razón más para enamorarme de ti un poquito más cada día. Y si pudiera elegir una y otra vez, siempre elegiría volver a verte sonreír.'
+      },
+      {
+        title: 'Tu forma de ser',
+        text: 'Amo cada parte de ti, pero si hay algo que me encanta especialmente es tu forma de ser. Eres un amor como hija, amiga, estudiante y como persona. Admiro muchísimo la persona que eres, tu manera de afrontar las cosas y todo lo que te esfuerzas por conseguir. Estoy muy orgulloso de ti, incluso de esas pequeñas cosas que quizás tú no alcanzas a notar.'
+      },
+      {
+        title: 'Lo que me haces sentir',
+        text: 'Creo que hasta se quedaría corto escribir un libro entero intentando explicar todo lo que me haces sentir. Hay tantas cosas que quisiera decirte que probablemente las palabras nunca serían suficientes. Pero, si tuviera que explicarlo de alguna manera, bastaría con mirarte, porque en tus ojos encuentro una forma de expresar todo aquello que a veces no sé cómo decir.'
+      },
+      {
+        title: 'Tus pequeñas locuras',
+        text: 'El amor se manifiesta de distintas maneras, y créeme que lo sé desde que me sacas el dedo del medio o me dices «bro». JAJAJA. Son esas pequeñas locuras tuyas las que también me encantan y hacen que todo sea tan nuestro. Mirarte es uno de mis mayores anhelos, porque en esos ojitos tan hermosos encuentro un mundo entero que me encanta descubrir.'
+      },
+      {
+        title: 'Lo que quiero para nosotros',
+        text: 'Permíteme acompañarte y ser ese loco que te ama con una locura extrema; ese que quiere apoyarte en cada momento, celebrar cada uno de tus logros y sentirse feliz por cada cosa bonita que consigas. Quiero estar para ti en los días buenos y también en los complicados, recordarte lo increíble que eres cuando lo olvides y seguir descubriendo la vida a tu lado. No quiero perderme de las pequeñas cosas que hacen que seas tú. Quiero seguir conociéndote, aprendiendo de ti y construyendo recuerdos contigo.'
+      }
+    ];
 
-  flake.className = 'snowflake';
-  flake.textContent = '❄';
-  flake.style.left = Math.random() * 100 + '%';
-  flake.style.fontSize = (8 + Math.random() * 12) + 'px';
-  flake.style.animationDuration = (6 + Math.random() * 10) + 's';
-  flake.style.animationDelay = (Math.random() * 10) + 's';
+    const noteButtons = document.querySelectorAll('.note-card');
+    const noteFull = document.getElementById('noteFull');
+    const noteFullTitle = document.getElementById('noteFullTitle');
+    const noteFullText = document.getElementById('noteFullText');
 
-  snow.appendChild(flake);
-}
+    noteButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const index = Number(button.dataset.note);
+        const wasOpen = button.getAttribute('aria-expanded') === 'true';
+        noteButtons.forEach((item) => item.setAttribute('aria-expanded', 'false'));
+        if (wasOpen) {
+          noteFull.classList.remove('visible');
+          return;
+        }
+        button.setAttribute('aria-expanded', 'true');
+        noteFullTitle.textContent = notes[index].title;
+        noteFullText.textContent = notes[index].text;
+        noteFull.classList.remove('visible');
+        // Reinicia la animación incluso cuando se selecciona otra nota rápidamente.
+        requestAnimationFrame(() => noteFull.classList.add('visible'));
+      });
+    });
 
-/* FOTOGRAFÍAS */
+    // Cuenta regresiva a la medianoche de Ecuador (UTC-5) del 1 de enero de 2027.
+    const newYearTarget = Date.UTC(2027, 0, 1, 5, 0, 0);
+    const countdownLabel = document.getElementById('countdownLabel');
+    const countdown = document.getElementById('countdown');
+    const newYearHeading = document.querySelector('.newyear-card h2');
 
-const memories = [
-  {
-    title: "Un comienzo bonito ♡",
-    text: "Hay encuentros que uno no sabe que recordará con tanto cariño."
-  },
-  {
-    title: "Una sonrisa para guardar",
-    text: "Uno de esos pequeños momentos que hacen especial un día."
-  },
-  {
-    title: "Qué bonito coincidir",
-    text: "A veces las mejores cosas llegan sin avisar."
-  },
-  {
-    title: "Un instante especial",
-    text: "Porque los detalles también cuentan historias."
-  },
-  {
-    title: "Pequeñas casualidades",
-    text: "Y pensar que todo comenzó de una manera inesperada."
-  },
-  {
-    title: "De esos días bonitos",
-    text: "Un recuerdo más para nuestra pequeña historia."
-  },
-  {
-    title: "Sonrisas compartidas",
-    text: "Hay momentos que merecen repetirse."
-  },
-  {
-    title: "Un recuerdo para siempre",
-    text: "Qué bonito poder mirar atrás y sonreír."
-  },
-  {
-    title: "Momentos inesperados",
-    text: "Porque no todos los planes necesitan estar planeados."
-  },
-  {
-    title: "Contigo",
-    text: "Una fotografía, un instante y muchas emociones."
-  },
-  {
-    title: "Pequeños detalles",
-    text: "Esas cosas sencillas que terminan significando mucho."
-  },
-  {
-    title: "Nuestra historia",
-    text: "Cada recuerdo va formando una historia muy bonita."
-  },
-  {
-    title: "Un poquito de felicidad",
-    text: "Gracias por todos esos momentos."
-  },
-  {
-    title: "Qué bonito tenerte cerca",
-    text: "Me alegra que nuestros caminos se hayan cruzado."
-  },
-  {
-    title: "Lo que viene ♡",
-    text: "Todavía nos quedan muchos recuerdos por crear."
-  }
-];
-
-const gallery = document.getElementById('gallery');
-
-memories.forEach((memory, index) => {
-
-  const number = String(index + 1).padStart(2, '0');
-
-  const card = document.createElement('article');
-  card.className = 'photo-card';
-
-  const img = document.createElement('img');
-  img.src = `fotos/foto-${number}.jpg`;
-  img.alt = `Recuerdo ${number}`;
-  img.loading = 'lazy';
-
-  const fallback = document.createElement('div');
-  fallback.className = 'photo-fallback';
-  fallback.innerHTML = `♡<br>Recuerdo ${number}`;
-
-  img.onerror = () => {
-    img.style.display = 'none';
-    fallback.style.display = 'grid';
-  };
-
-  const overlay = document.createElement('div');
-  overlay.className = 'photo-overlay';
-  overlay.textContent = `RECUERDO ${number} · ♡`;
-
-  card.appendChild(img);
-  card.appendChild(fallback);
-  card.appendChild(overlay);
-
-  card.addEventListener('click', () => {
-
-    if (img.style.display === 'none') return;
-
-    document.getElementById('lightbox-img').src = img.src;
-
-    document.getElementById('lightbox-title').textContent =
-      memory.title;
-
-    document.getElementById('lightbox-text').textContent =
-      memory.text;
-
-    document.getElementById('lightbox').classList.add('active');
-
-  });
-
-  gallery.appendChild(card);
-
-});
-
-/* CERRAR FOTOGRAFÍAS */
-
-function closePhoto() {
-  document.getElementById('lightbox').classList.remove('active');
-}
-
-document.getElementById('close-lightbox')
-  .addEventListener('click', closePhoto);
-
-document.getElementById('lightbox')
-  .addEventListener('click', event => {
-    if (event.target.id === 'lightbox') {
-      closePhoto();
+    function updateCountdown() {
+      const distance = newYearTarget - Date.now();
+      if (distance <= 0) {
+        countdownLabel.textContent = '¡Feliz Año Nuevo 2027!';
+        countdown.innerHTML = '<div class="time-unit" style="min-width:230px"><strong>2027 ✨</strong><span>Que vengan más recuerdos bonitos</span></div>';
+        newYearHeading.innerHTML = 'Bienvenido, <span style="color:var(--gold);">2027</span>';
+        return;
+      }
+      const days = Math.floor(distance / 86400000);
+      const hours = Math.floor((distance % 86400000) / 3600000);
+      const minutes = Math.floor((distance % 3600000) / 60000);
+      const seconds = Math.floor((distance % 60000) / 1000);
+      document.getElementById('days').textContent = String(days).padStart(2, '0');
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
     }
-  });
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
 
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape') {
-    closePhoto();
-  }
-});
-
-/* ANIMACIONES DE APARICIÓN */
-
-const observer = new IntersectionObserver(entries => {
-
-  entries.forEach(entry => {
-
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
+    // Aparición progresiva de secciones al desplazarse. Si no existe IntersectionObserver, se muestran todas.
+    const revealItems = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach((item) => observer.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add('revealed'));
     }
 
-  });
-
-}, { threshold: 0.12 });
-
-document.querySelectorAll('.timeline-item, .photo-card')
-  .forEach(item => observer.observe(item));
-
-/* CARTA SORPRESA */
-
-document.getElementById('letter-button')
-  .addEventListener('click', function() {
-
-    const letter = document.getElementById('hidden-letter');
-
-    letter.classList.toggle('show');
-
-    this.textContent = letter.classList.contains('show')
-      ? 'Cerrar mi pequeña carta ♡'
-      : 'Abrir mi pequeña carta';
-
-  });
-
-</script>
-
+    // El giro del vinilo acompaña visualmente al reproductor; no controla ni inicia Spotify.
+    const musicCard = document.getElementById('musicCard');
+    const spotifyFrame = document.querySelector('.spotify-frame');
+    spotifyFrame.addEventListener('load', () => {
+      // El iframe de Spotify no expone el estado de reproducción por defecto.
+      // Por eso el vinilo se mantiene como detalle decorativo y no simula un estado de Play.
+      musicCard.classList.remove('playing');
+    });
+  </script>
 </body>
 </html>
